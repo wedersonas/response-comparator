@@ -38,6 +38,8 @@ This is intentional, not a bug to hide: it demonstrates why the automated score 
 - Interactive Streamlit UI for side-by-side review
 - Human override with mandatory written justification (mirrors real
   annotation submission requirements)
+- Reviews are persisted locally to `reviews.csv`, so submitted judgments
+  aren't lost between sessions and can be inspected or analyzed later
 - Includes a small demo dataset of 5 original prompt/response pairs
 - Also runnable as a plain CLI script (no browser needed)
 
@@ -88,12 +90,22 @@ This is a deliberate example included in the demo dataset: it shows exactly
 why automated scoring is only a *starting point*, and why human review is
 essential in RLHF pipelines.
 
+## Data storage
+
+Every submitted review is appended to a local `reviews.csv` file (created
+automatically on first submission), with columns: `timestamp`, `prompt`,
+`response_a`, `response_b`, `automated_winner`, `human_winner`, and
+`human_justification`. This file is excluded from version control via
+`.gitignore`, since it holds local session data rather than project code.
+You can open it directly in Excel/Sheets, or load it with `pandas` for
+inter-annotator agreement analysis if multiple reviewers use the tool.
+
 ## Possible extensions
 
 - Add a code-correctness checker (e.g. run unit tests against code
   responses) as an additional rubric dimension
-- Persist human review submissions to a CSV/database for inter-annotator
-  agreement analysis
+- Move storage from CSV to a lightweight database (e.g. SQLite) if the
+  review volume grows large
 - Add support for evaluating more than 2 responses at once (best-of-N)
 
 ## About this project

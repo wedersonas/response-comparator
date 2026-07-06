@@ -14,11 +14,41 @@ Run with:
     streamlit run app.py
 """
 
+import csv
 import json
+import os
+from datetime import datetime, timezone
 
 import streamlit as st
 
 from comparator import compare, ScoreBreakdown
+
+REVIEWS_FILE = "reviews.csv"
+CSV_FIELDNAMES = [
+    "timestamp",
+    "prompt",
+    "response_a",
+    "response_b",
+    "automated_winner",
+    "human_winner",
+    "human_justification",
+]
+
+
+def save_review(row: dict) -> None:
+    """Append a single review row to the local CSV file.
+
+    Creates the file with a header on first write. Using a plain CSV
+    (rather than a database) keeps the project dependency-free and makes
+    the stored data easy to inspect, share, or import into a spreadsheet
+    for inter-annotator agreement analysis.
+    """
+    file_exists = os.path.isfile(REVIEWS_FILE)
+    with open(REVIEWS_FILE, "a", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=CSV_FIELDNAMES)
+        if not file_exists:
+            writer.writeheader()
+        writer.writerow(row)
 
 
 st.set_page_config(page_title="LLM Response Comparator", layout="wide")
@@ -109,12 +139,26 @@ if prompt and response_a and response_b:
             st.warning("Please add a justification before submitting.")
         else:
             submission = {
+                "timestamp": datetime.now(timezone.utc).isoformat(),
                 "prompt": prompt,
+                "response_a": response_a,
+                "response_b": response_b,
                 "automated_winner": result.winner,
                 "human_winner": human_verdict,
                 "human_justification": human_justification,
             }
-            st.success("Review submitted (demo — not persisted).")
+            save_review(submission)
+            st.success(f"Review saved to {REVIEWS_FILE}.")
             st.json(submission)
+
+    st.divider()
+    with st.expander("📄 View saved reviews"):
+        if os.path.isfile(REVIEWS_FILE):
+            with open(REVIEWS_FILE, "r", encoding="utf-8") as f:
+                reader = list(csv.DictReader(f))
+            st.write(f"{len(reader)} review(s) saved so far.")
+            st.dataframe(reader, use_container_width=True)
+        else:
+            st.write("No reviews saved yet.")
 else:
     st.info("Select a sample or enter your own prompt/responses above to begin.")
