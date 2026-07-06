@@ -25,6 +25,11 @@ structured, criteria-based thinking used in real annotation rubrics, while
 making clear that **the human judgment is always the final and most
 important layer** — which is the whole point of RLHF.
 
+A note on scoring criteria
+The automated score is a weighted combination of four heuristics: length/completeness (25%), structure (20%), keyword coverage (35%), and readability (20%). Keyword coverage carries the highest weight, since it's the closest proxy for whether a response actually addresses the prompt's intent.
+This weighting is also a useful illustration of the heuristic's limits. In the REST API example included in this project, Response B (a dense, jargon-heavy definition) scores slightly higher than Response A (a clear, beginner-friendly explanation using an analogy) — largely because B repeats more of the prompt's technical vocabulary. A human reviewer would likely prefer Response A for the stated audience ("someone new to programming"), even though it scores marginally lower.
+This is intentional, not a bug to hide: it demonstrates why the automated score is only a starting point, and why criteria weights should be tuned to context (e.g. keyword coverage matters less when evaluating explanations aimed at beginners). The final judgment call always belongs to the human reviewer.
+
 ## Features
 
 - Rubric-based scoring across 4 dimensions: length/completeness, structure,
