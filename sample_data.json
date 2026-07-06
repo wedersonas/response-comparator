@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "prompt": "Explain what a REST API is, in simple terms, for someone new to programming.",
+    "response_a": "A REST API is a way for two computer programs to talk to each other over the internet. Think of it like a waiter in a restaurant: you (the client) tell the waiter (the API) what you want from the menu (the available requests), and the waiter brings back your order (the data) from the kitchen (the server). REST APIs use standard actions like GET (read data), POST (create data), PUT (update data), and DELETE (remove data), and they usually exchange information in a format called JSON.",
+    "response_b": "REST API stands for Representational State Transfer Application Programming Interface. It is an architectural style for distributed systems that uses HTTP methods and is stateless, cacheable, and follows a client-server model with a uniform interface."
+  },
+  {
+    "id": 2,
+    "prompt": "Write a Python function that returns the second largest number in a list.",
+    "response_a": "def second_largest(numbers):\n    unique = list(set(numbers))\n    unique.sort()\n    return unique[-2]\n\n# Example: second_largest([4, 1, 7, 7, 3]) -> 4",
+    "response_b": "def second_largest(numbers):\n    unique = sorted(set(numbers), reverse=True)\n    if len(unique) < 2:\n        raise ValueError(\"List must contain at least two distinct numbers\")\n    return unique[1]\n\n# Example: second_largest([4, 1, 7, 7, 3]) -> 4\n# Handles duplicates and lists with fewer than 2 unique values."
+  },
+  {
+    "id": 3,
+    "prompt": "Summarize the main causes of the 2008 financial crisis in 3-4 sentences.",
+    "response_a": "The 2008 financial crisis was mainly caused by the collapse of the U.S. housing market, driven by risky subprime mortgage lending. Banks had bundled these risky loans into complex financial products (like mortgage-backed securities) that were sold worldwide, spreading the risk. When homeowners began defaulting on their loans, these financial products lost value rapidly, causing major banks and institutions to face huge losses. This triggered a global credit freeze and widespread economic recession.",
+    "response_b": "The 2008 financial crisis happened because banks made bad loans and the housing market crashed, which caused problems for the economy."
+  },
+  {
+    "id": 4,
+    "prompt": "What is the difference between supervised and unsupervised learning?",
+    "response_a": "Supervised learning uses labeled data, meaning the model learns from input-output pairs where the correct answer is already known (e.g., predicting house prices from labeled examples). Unsupervised learning uses unlabeled data, meaning the model tries to find patterns or structure on its own, such as grouping similar customers together without being told the groups in advance (clustering).",
+    "response_b": "Supervised learning has labels and unsupervised learning does not have labels. Supervised is used for classification and unsupervised is used for clustering, but both are types of machine learning that use data."
+  },
+  {
+    "id": 5,
+    "prompt": "Give three tips for writing clean, maintainable code.",
+    "response_a": "1. Use descriptive names for variables and functions so the code explains itself.\n2. Keep functions small and focused on a single task, which makes them easier to test and reuse.\n3. Write comments only when necessary to explain *why*, not *what*, since well-written code should mostly explain itself.",
+    "response_b": "1. Write good code.\n2. Use comments.\n3. Test your code before deploying it to production so that it works correctly and doesn't break anything for users."
+  }
+]
